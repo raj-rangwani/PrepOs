@@ -2,7 +2,7 @@
 
 A full-stack placement preparation platform for software engineering candidates. PrepOS brings job application tracking, structured prep tracking, AI resume analysis and AI mock interviews into one dashboard.
 
-> **Status:** Phases 0 to 6 are complete. Analytics (Phase 7) and testing, hardening and deployment (Phase 8) are in progress. See the [Roadmap](#roadmap).
+
 
 <!-- Add a live demo link here once deployed -->
 <!-- Add screenshots: ![Dashboard](docs/screenshots/dashboard.png) -->
@@ -191,10 +191,6 @@ See `ROADMAP.md` for the full, current endpoint list.
 - AI-generated follow-up and referral messages
 
 ---
-
-## What I Learned
-
-Concepts, trade-offs and interview Q&As for each phase are recorded in [`LEARNING_LOG.md`](./LEARNING_LOG.md).
 
 ---
 
