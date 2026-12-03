@@ -1,16 +1,24 @@
 const { Pool } = require('pg');
 
-// Initialize connection pool from environment variables
-const pool = new Pool({
-  user: process.env.PGUSER || 'postgres',
-  host: process.env.PGHOST || 'localhost',
-  database: process.env.PGDATABASE || 'prepos',
-  password: process.env.PGPASSWORD || 'postgres',
-  port: parseInt(process.env.PGPORT, 10) || 5432,
-  max: 20, // Max concurrent connections in pool
-  idleTimeoutMillis: 30000, // Close idle connections after 30s
-  connectionTimeoutMillis: 5000, // Return an error after 5s if connection cannot be established
-});
+// Use DATABASE_URL in production (Render/AWS), fallback to local PG* variables in development
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
+    max: 20,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 5000,
+  })
+  : new Pool({
+    user: process.env.PGUSER || 'postgres',
+    host: process.env.PGHOST || 'localhost',
+    database: process.env.PGDATABASE || 'prepos',
+    password: process.env.PGPASSWORD || 'postgres',
+    port: parseInt(process.env.PGPORT, 10) || 5432,
+    max: 20,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 5000,
+  });
 
 // Event listeners for monitoring pool activity
 pool.on('connect', () => {
@@ -47,4 +55,3 @@ module.exports = {
   query,
   pool,
 };
-
