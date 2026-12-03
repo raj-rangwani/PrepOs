@@ -15,9 +15,14 @@ const app = express();
 
 // ─── 1. CORS ──────────────────────────────────────────────────────────────────
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
-  credentials: true, // Allow cookies (refresh token) across origins
+  origin: [
+    "http://localhost:5173",
+    "https://prepos1-2fg4y89jr-raj-rangwani-s-projects.vercel.app",
+    process.env.FRONTEND_URL
+  ].filter(Boolean),
+  credentials: true
 }));
+
 
 // ─── 2. Body parsers (MUST be before routes) ─────────────────────────────────
 app.use(express.json());                  // Parses JSON body → req.body
